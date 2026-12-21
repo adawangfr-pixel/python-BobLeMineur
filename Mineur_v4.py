@@ -46,9 +46,9 @@ ico_oxygen = pygame.transform.scale(pygame.image.load("ico/oxygen.png"), (ITEM_S
 ico_bomb_ignite = pygame.transform.scale(pygame.image.load("ico/bomb-explode.png"), (ITEM_SIZE, ITEM_SIZE)) # 被点燃的炸弹贴图 change-3.1
 ico_bomb_bang = pygame.transform.scale(pygame.image.load("ico/bang-64.png"), (ITEM_SIZE*2, ITEM_SIZE*2)) # 炸弹爆炸时贴图 change-3.2
 
-ico_monster_standby =  pygame.transform.scale(pygame.image.load("ico/monster_standby.png"), (ITEM_SIZE, ITEM_SIZE)) # 怪兽待命贴图 change-5.1
-ico_monster_attack =  pygame.transform.scale(pygame.image.load("ico/monster_attack.png"), (ITEM_SIZE, ITEM_SIZE)) # 怪兽攻击贴图 change-5.1
-ico_monster_dead =  pygame.transform.scale(pygame.image.load("ico/monster_dead.png"), (ITEM_SIZE, ITEM_SIZE)) # 怪兽死了贴图 change-5.1
+ico_monster_standby =  pygame.transform.scale(pygame.image.load("ico/monster_standby.png"), (50, 50)) # 怪兽待命贴图 change-5.1
+ico_monster_attack =  pygame.transform.scale(pygame.image.load("ico/monster_attack.png"), (50, 50)) # 怪兽攻击贴图 change-5.1
+ico_monster_dead =  pygame.transform.scale(pygame.image.load("ico/monster_dead.png"), (50, 50)) # 怪兽死了贴图 change-5.1
 # ----- game settings
 DAMAGE = {
     'bomb':40,
@@ -163,19 +163,19 @@ def visualise_state(fen, state):
     pygame.draw.rect(fen, WHITE, (icon_offset_x, DRAW_PADDING_Y, bar_width, bar_height), 3)
     
     # 可选：显示血量文字
-    font = pygame.font.SysFont("Arial", text_size)
+    font = pygame.font.Font(r"C:\Windows\Fonts\arial.ttf", text_size)
     text_hp = font.render(f"HP: ", True, (200, 255, 255))
     fen.blit(text_hp, (DRAW_PADDING_X, DRAW_PADDING_Y))
     # -------------
     # change-2.2
     # Bomb 道具
-    text_o = pygame.font.SysFont("Arial", text_size).render("Bomb: ", True, (200, 255, 255))
+    text_o = pygame.font.Font(r"C:\Windows\Fonts\arial.ttf", text_size).render("Bomb: ", True, (200, 255, 255))
     fen.blit(text_o, (DRAW_PADDING_X ,bomb_offset_y))
 
     for boom_i in range(num_bomb):
         fen.blit(ico_bomb_status, (icon_offset_x + boom_i*STATE_ICON_SIZE , bomb_offset_y))
     # Oxygen 道具
-    text_o = pygame.font.SysFont("Arial", text_size).render("Oxygen: ", True, (200, 255, 255))
+    text_o = pygame.font.Font(r"C:\Windows\Fonts\arial.ttf", text_size).render("Oxygen: ", True, (200, 255, 255))
     fen.blit(text_o, (DRAW_PADDING_X ,air_offset_y))
 
     for air_i in range(num_air):
