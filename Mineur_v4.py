@@ -2,12 +2,18 @@
 # Importations de librairies
 # --------------------------
 
+import os
 import pygame
 import sys
 import math
 import random
+
+# Toujours travailler depuis le dossier du script : ico/ et grille.txt sont
+# des chemins relatifs, ils échouent si le jeu est lancé depuis un autre dossier.
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 from demo_controller import DemoController  # UPDATE 21 DEC
-pygame.font.init()
+pygame.init()  # initialise tous les modules (display, time, font, event...)
 
 # -----------------------
 # Constantes du programme
@@ -290,6 +296,9 @@ def checkBomb(grille, bob, bomb_set_loc, monster_lst): # 检查布置的炸弹�
             clear_lst = [(i,j) for i in [1, 0 ,-1] for j in [1, 0 ,-1] ] 
             # 清理炸弹
             for i,j in clear_lst:
+                # 爆炸范围超出地图则跳过（避免 IndexError）
+                if not dans_grille(bomb[0]+i, bomb[1]+j, grille):
+                    continue
                 # 如果当前位置不是“水”就清理为“通道”
                 if grille[bomb[0]+i][bomb[1]+j] != '3':
                     grille[bomb[0]+i][bomb[1]+j] = '0'
@@ -467,10 +476,10 @@ print("========== BOB LE MINEUR ==========")
 print("1. Human Player")
 print("2. AI Controller")
 
-mode = input("Choose game mode (1/2): ")
+mode = input("Choose game mode (1/2): ").strip()
 
 while mode not in ["1", "2"]:
-    mode = input("Invalid choice. Enter 1 or 2: ")
+    mode = input("Invalid choice. Enter 1 or 2: ").strip()
 
 if mode == "1":
     print("Human Player Mode")
@@ -636,7 +645,7 @@ while joue:
                     
     current_time = pygame.time.get_ticks()
     # 检查布置的炸弹状态并更新 change-3.2
-    joue = checkBomb(grille, bob, bomb_set_loc ,monster_lst)
+    checkBomb(grille, bob, bomb_set_loc ,monster_lst)
     
     # ----- Visualisation du jeu.
     visualise_jeu(grille, bob, diamant, exit, state, bomb_loc, oxygen_loc, bomb_set_loc,monster_lst,vue) # change-1 change-2.1 change-3.1
