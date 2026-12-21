@@ -455,7 +455,7 @@ def move_monster(monster_lst,bob):
             del_list.append(monster)
         # 移动怪兽并设置新的行动时间
         monster['pos'] = monster['next_move']
-        monster['next_move_time'] += WAIT['monster_action']
+        monster['next_move_time'] = current_time + WAIT['monster_action'] # 下一次行动 = 现在 + 间隔
         if monster['health'] <=0:
             monster['state'] = 3
     for mon in del_list:
@@ -486,7 +486,8 @@ if mode == "1":
     demo_controller = None
 else:
     print("AI Controller Mode")
-    demo_controller = DemoController(interval=550)
+    demo_controller = DemoController(interval=550, case=CASE,
+                                     offset_x=MAP_OFFSET_X, offset_y=MAP_OFFSET_Y)
 
 # ----- La vue.
 # La vue est une représentation de la grille de jeu dans
@@ -499,6 +500,18 @@ vue_largeur = len(grille[0]) * CASE + DRAW_PADDING_X*2
 
 vue = pygame.display.set_mode((vue_largeur, vue_hauteur))
 pygame.display.set_caption("Bob le mineur !")
+
+# 键盘输入：关闭输入法文字输入（中文输入法会拦截按键），并把窗口切到前台
+pygame.key.stop_text_input()
+if sys.platform == "win32":
+    try:
+        import ctypes
+        hwnd = pygame.display.get_wm_info()["window"]
+        ctypes.windll.user32.ShowWindow(hwnd, 9)        # SW_RESTORE
+        ctypes.windll.user32.SetForegroundWindow(hwnd)  # 键盘焦点给游戏窗口
+    except Exception:
+        pass
+print("If the arrow keys do not respond, click once inside the game window.")
 # 添加背景图片加载 change-2.1
 background = pygame.image.load("ico/background.png").convert_alpha()
 # 如果图片大小和窗口不一致，可以缩放 change-2.1
@@ -525,7 +538,9 @@ while joue:
             state,
             bomb_loc,
             oxygen_loc,
-            monster_lst
+            monster_lst,
+            exit=exit,
+            bomb_set_loc=bomb_set_loc
         )
 
     for evt in pygame.event.get():
@@ -634,7 +649,7 @@ while joue:
 
             # Clic gauche.
             if evt.button == 1:
-                pos_pixel = pygame.mouse.get_pos()  # Récupère la position de la souris.
+                pos_pixel = evt.pos  # Position du clic (souris réelle ou clic simulé par l'IA).
                 case = position(pos_pixel)          # Transforme la position en case.
                 # print("Case", case) # change-3.2
                 # 判断当前被点击的单元格里是否有炸弹，有则点燃它
