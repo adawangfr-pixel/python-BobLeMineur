@@ -6,6 +6,7 @@ import pygame
 import sys
 import math
 import random
+from demo_controller import DemoController  # UPDATE 21 DEC
 pygame.font.init()
 
 # -----------------------
@@ -62,6 +63,7 @@ WAIT = {
     'bomb_explode':1000
 }
 MONSTER_STEPS = 10
+
 # ---------------
 # Sous-programmes
 # ---------------
@@ -460,6 +462,22 @@ exit: 出口所在地 [i,j,surface]
 bomb_loc: 炸弹道具所在地 Set(Tuple(i,j))
 oxygen_loc: 氧气瓶道具所在地 Set(Tuple(i,j))
 '''
+# ----- Game mode selection
+print("========== BOB LE MINEUR ==========")
+print("1. Human Player")
+print("2. AI Controller")
+
+mode = input("Choose game mode (1/2): ")
+
+while mode not in ["1", "2"]:
+    mode = input("Invalid choice. Enter 1 or 2: ")
+
+if mode == "1":
+    print("Human Player Mode")
+    demo_controller = None
+else:
+    print("AI Controller Mode")
+    demo_controller = DemoController(interval=550)
 
 # ----- La vue.
 # La vue est une représentation de la grille de jeu dans
@@ -484,30 +502,56 @@ heure = pygame.time.Clock()
 state = {'health':100,'bomb':3,'air':6}
 bomb_set_loc = {} # 用户部署的炸弹 change-3.1 (x,y): [state, time], state: 0 - set, 1-ignite, 2-exploded
 
-
 while joue:
     monster_detect(grille, monster_lst, bob, diamant)
     monster_routine(monster_lst, grille)
     move_monster(monster_lst,bob)
+
+    # 自动控制 Bob：仅在 AI Controller 模式下执行
+    if demo_controller is not None:
+        demo_controller.update(
+            grille,
+            bob,
+            diamant,
+            state,
+            bomb_loc,
+            oxygen_loc,
+            monster_lst
+        )
+
     for evt in pygame.event.get():
         # 退出事件处理
         if evt.type == pygame.QUIT:
             joue = False
 
         if evt.type == pygame.KEYDOWN:
+            if evt.key == pygame.K_ESCAPE:
+                joue = False
+                continue
+
+            # B键：放置炸弹 UPDATE 21 DEC
+            if evt.key == pygame.K_b:
+                if state['bomb'] > 0:
+                    bomb_pos = (bob[0], bob[1])
+                    if bomb_pos not in bomb_set_loc:
+                        bomb_set_loc[bomb_pos] = [0, 0]
+                        state['bomb'] -= 1
+                continue
 
             mv_lig = 0
             mv_col = 0
 
-            # flèches directionnelles
+            # 方向键 UPDATE 21 DEC
             if evt.key == pygame.K_LEFT:
                 mv_col = -1
-            if evt.key == pygame.K_RIGHT:
+            elif evt.key == pygame.K_RIGHT:
                 mv_col = 1
-            if evt.key == pygame.K_UP:
+            elif evt.key == pygame.K_UP:
                 mv_lig = -1
-            if evt.key == pygame.K_DOWN:
+            elif evt.key == pygame.K_DOWN:
                 mv_lig = 1
+            else:
+                continue
             
 
             # Si aucune flèche n'a été appuyée --细节 1 — 在 KEYDOWN 中未处理无方向键的情况（但无影响） change-3.1
@@ -516,15 +560,19 @@ while joue:
 
             nouvelle_lig = bob[0] + mv_lig
             nouvelle_col = bob[1] + mv_col
+
+            # UPDATE 21 DEC
+            if not dans_grille(nouvelle_lig, nouvelle_col, grille):
+                continue
+
             case_cible = grille[nouvelle_lig][nouvelle_col]
-            
-            # 移动拦截条件，任一成立则continue
+
             if any([
-                not dans_grille(nouvelle_lig, nouvelle_col, grille), # Bordure 边界检测
-                case_cible == '1',                                   # Collision roche 岩石碰撞检测
-                monster_blockage(monster_lst, nouvelle_lig,nouvelle_col) # 怪兽阻挡检测
+                case_cible == '1',
+                monster_blockage(monster_lst, nouvelle_lig, nouvelle_col)
             ]):
                 continue
+
             # 3) Creuser la terre 添加挖掘 terre（进入 terre 时把它变成 tunnel）
             if case_cible == '2':
                 grille[nouvelle_lig][nouvelle_col] = '0'
@@ -571,12 +619,6 @@ while joue:
                 oxygen_loc.discard(bob_loc)
                 state['air'] += 3
             
-            # 按下B键后部署炸弹
-            if evt.key == pygame.K_b and state['bomb'] > 0: # change-3.1
-                bomb_set_loc[(bob_loc[0],bob_loc[1])] = [0,0]
-                state['bomb'] -= 1
-            
-        
         
         # Evènement souris : bouton enfoncé.
         if evt.type == pygame.MOUSEBUTTONDOWN:
