@@ -1,193 +1,175 @@
 
-# Bob Le Mineur
+# Bob le Mineur
 
-A 2D grid-based mining adventure game developed in Python using Pygame. Players control Bob, an underground miner, who must navigate through obstacles, collect resources, avoid monsters, use bombs strategically, and push a diamond to the exit.
+A grid-based adventure game developed with Python and Pygame.
 
-The game features two playable modes: **Human Player Mode** and **AI Controller Mode**.
+In **Bob le Mineur**, the player explores underground maps, collects resources, moves a diamond to the exit, avoids monsters, and uses bombs to overcome obstacles.
+
+The game provides two ways to play:
+- **Human Player Mode** — control Bob manually using the keyboard and mouse.
+- **AI Controller Mode** — let the game run with the AI controller.
 
 ---
 
 ## 1. Game Overview
 
-The game takes place on a two-dimensional underground grid composed of tunnels, rocks, soil, and water.
+The game takes place on a grid-based underground map.
 
-The player's objective is to guide Bob through the map, manage available resources, overcome obstacles and monster encounters, and finally push the diamond to the exit.
+The player controls Bob and must navigate through different types of terrain, interact with objects, collect resources, and reach the exit with the diamond.
 
-### Main Objectives
+### Main Game Elements
 
-- Navigate through the underground map.
-- Dig through soil to create accessible paths.
-- Collect bombs and oxygen supplies.
-- Avoid or fight monsters.
-- Manage health and oxygen resources.
-- Push the diamond to the exit to complete the game.
+| Element | Description |
+|---|---|
+| Bob | The player-controlled character. |
+| Diamond | The objective that must be moved to the exit. |
+| Exit | The destination for completing the game. |
+| Monsters | Enemies that move around the map and can attack Bob. |
+| Bombs | Explosive objects used to clear surrounding obstacles and damage monsters. |
+| Oxygen | A resource consumed when Bob moves through water. |
 
-![Game Interface](docs/images/game-interface.png)
+### Gameplay Demonstration
+
+[Watch Game Overview](docs/videos/game-overview.mp4)
 
 ---
 
 ## 2. Game Environment
 
-The game map is represented by a two-dimensional grid. Each cell represents a different terrain type or game element.
+The underground map is composed of a grid of cells.
 
 ### Terrain Types
 
-| Element | Description | Game Behavior |
-|---|---|---|
-| Tunnel | Empty passage | Bob can move through it. |
-| Rock | Solid obstacle | Blocks Bob's movement. |
-| Soil | Diggable terrain | Turns into a tunnel when Bob enters it. |
-| Water | Water area | Requires oxygen when Bob enters. |
-
-### Game Objects
-
-| Object | Description |
+| Terrain | Description |
 |---|---|
-| Bob | The player-controlled miner. |
-| Diamond | The main objective that must be pushed to the exit. |
-| Exit | The destination of the diamond. |
-| Monster | An enemy that patrols the map and can chase and attack Bob. |
-| Bomb | An explosive item used to clear obstacles and damage nearby entities. |
-| Oxygen | A resource that restores Bob's oxygen supply. |
+| Tunnel | An accessible area where Bob can move freely. |
+| Rock | An obstacle that blocks movement. |
+| Soil | Diggable terrain that Bob can remove by moving through it. |
+| Water | A special terrain that consumes oxygen when Bob enters it. |
 
-![Game Map](docs/images/game-map.png)
+The map also contains interactive objects such as bombs, oxygen pickups, monsters, the diamond, and the exit.
 
 ---
 
 ## 3. Player Status and Resources
 
-The game displays Bob's current status in a dedicated status bar.
+The status bar displays Bob's current health and available resources.
 
-| Status | Initial Value | Description |
-|---|---:|---|
-| Health | 100 HP | Decreases when Bob is damaged. |
-| Bombs | 3 | Available bombs for clearing obstacles and attacking monsters. |
-| Oxygen | 6 | Oxygen units available for entering water. |
+| Resource | Description |
+|---|---|
+| Health | Represents Bob's remaining health. |
+| Bombs | Indicates the number of bombs available for placement. |
+| Oxygen | Indicates the remaining oxygen supply. |
 
-### Health
+Resources can change during gameplay:
 
-Bob starts with 100 health points.
+- Bob loses health when attacked by monsters or affected by explosions.
+- Bob can collect additional bombs.
+- Bob can collect oxygen supplies.
+- Moving through water consumes oxygen.
 
-- Bomb explosions can cause 40 damage.
-- Monster attacks cause 20 damage.
-- The game ends when health reaches zero or below.
+### Gameplay Demonstration
 
-### Bombs
-
-Bombs can be collected throughout the map. Each collected bomb increases the available bomb count by one.
-
-### Oxygen
-
-Oxygen is consumed when Bob enters a water cell.
-
-- Entering a water cell consumes one oxygen unit.
-- Collecting an oxygen item restores three units.
-- Running out of oxygen while entering water results in drowning.
-
-![Player Status](docs/images/player-status.png)
+[Watch Player Status and Resources](docs/videos/player-status-and-resources.mp4)
 
 ---
 
 ## 4. Core Game Mechanics
 
-### 4.1 Player Movement and Digging
+### 4.1 Movement and Digging
 
-Bob moves one grid cell at a time using the arrow keys.
+Bob moves one cell at a time using the arrow keys.
 
-- Tunnels are accessible.
-- Rocks block movement.
-- Soil is automatically removed when Bob enters the cell.
-- Water requires sufficient oxygen.
+- Arrow keys control movement in four directions.
+- Rock blocks Bob's movement.
+- Soil can be dug through by moving into it.
+- Monsters block movement.
+- Water can be crossed at the cost of oxygen.
 
-![Movement and Digging](docs/images/movement-digging.png)
+When Bob moves through soil, the corresponding cell becomes a tunnel.
+
+### Gameplay Demonstration
+
+[Watch Movement and Digging](docs/videos/movement-and-digging.mp4)
 
 ### 4.2 Diamond Movement
 
 The diamond is the main objective of the game.
 
-Bob can push the diamond by moving into its cell. The diamond moves one cell in the same direction.
+Bob can push the diamond in the direction of movement.
 
-The diamond cannot be pushed into:
+The diamond cannot be pushed into cells occupied by obstacles such as rock, soil, or monsters.
 
-- Rocks.
-- Soil.
-- Cells occupied by monsters.
+The player must find a suitable path to move the diamond towards the exit.
 
-The player must plan the movement of the diamond carefully to reach the exit.
+### Gameplay Demonstration
 
-![Diamond Movement](docs/images/diamond-movement.png)
+[Watch Diamond Movement](docs/videos/diamond-movement.mp4)
 
 ### 4.3 Bomb System
 
-The bomb system consists of three stages:
+Bob can place bombs on the current cell.
 
-1. **Placement:** Bob places a bomb on his current position.
-2. **Ignition:** The player clicks on the placed bomb to activate it.
-3. **Explosion:** After a two-second countdown, the bomb explodes.
+- Press `B` to place a bomb.
+- Click on a placed bomb with the left mouse button to ignite it.
+- The bomb explodes after a countdown.
+- The explosion affects a 3 × 3 area around the bomb.
+- Non-water cells in the affected area are cleared.
+- Bob and monsters within the explosion area can take damage.
 
-The explosion affects a 3 × 3 area centered on the bomb.
+Each bomb explosion causes 40 points of damage.
 
-- Non-water terrain cells within the blast area are cleared into tunnels.
-- Bob can take damage if caught in the blast.
-- Monsters within the blast area also take damage.
-- The explosion effect remains visible for approximately one second.
+### Gameplay Demonstration
 
-![Bomb Placement](docs/images/bomb-placement.png)
+[Watch Bomb System](docs/videos/bomb-system.mp4)
 
-![Bomb Explosion](docs/images/bomb-explosion.png)
+### 4.4 Monster Behaviour
 
-### 4.4 Monster Behavior
+Monsters move around the underground map.
 
-Monsters have several states:
+Their behaviour includes:
 
-| State | Description |
-|---|---|
-| Standby | Follows a predefined patrol route. |
-| Chasing | Detects Bob and moves towards him when visibility conditions are met. |
-| Attack | Attacks Bob when close enough. |
-| Dead | Removed from the game after being defeated. |
+- **Patrolling:** Monsters follow a generated movement route.
+- **Detection:** Monsters can detect Bob when he is close enough and has a clear line of sight.
+- **Chasing:** Monsters can move towards Bob.
+- **Attacking:** Monsters can damage Bob when they are close enough.
+- **Damage:** Bomb explosions can damage monsters.
 
-Monster detection considers distance and line of sight.
+A monster attack causes 20 points of damage to Bob.
 
-Rocks and soil can block the monster's line of sight. When Bob is detected within the defined detection range, the monster can switch from patrol to chasing behavior.
+### Gameplay Demonstration
 
-Bomb explosions can damage monsters.
+[Watch Monster Behaviour](docs/videos/monster-behaviour.mp4)
 
-![Monster Patrol](docs/images/monster-patrol.png)
+### 4.5 Water and Oxygen
 
-![Monster Encounter](docs/images/monster-encounter.png)
+Water is a special terrain type.
 
-### 4.5 Water and Oxygen Management
+When Bob enters a water cell, his oxygen supply decreases.
 
-Water cells introduce an additional movement constraint.
+Oxygen pickups can be collected to restore the available oxygen supply.
 
-Bob must manage oxygen carefully before entering water. Oxygen supplies can be collected from the map to restore his available oxygen.
+If Bob runs out of oxygen while moving through water, the game ends.
 
-![Water and Oxygen](docs/images/water-oxygen.png)
+### Gameplay Demonstration
+
+[Watch Water and Oxygen](docs/videos/water-and-oxygen.mp4)
 
 ---
 
 ## 5. Game Modes
 
-The game provides two modes, selected when the program starts.
+The game supports two modes.
 
 ### Human Player Mode
 
-The player controls Bob manually using the keyboard and mouse.
-
-![Human Player Mode](docs/images/human-mode.png)
-
-[Watch Human Player Mode Demo](docs/videos/human-mode.mp4)
+The player controls Bob directly through keyboard and mouse inputs.
 
 ### AI Controller Mode
 
-The game runs with an automatic controller that operates Bob.
+The game can also be played using the AI Controller mode.
 
-Both modes use the same game environment and game rules.
-
-![AI Controller Mode](docs/images/ai-mode.png)
-
-[Watch AI Controller Mode Demo](docs/videos/ai-mode.mp4)
+Both modes use the same game environment, map, objects, and gameplay rules.
 
 ---
 
@@ -195,15 +177,18 @@ Both modes use the same game environment and game rules.
 
 | Input | Action |
 |---|---|
-| ↑ Up Arrow | Move Bob upward |
-| ↓ Down Arrow | Move Bob downward |
-| ← Left Arrow | Move Bob left |
-| → Right Arrow | Move Bob right |
-| B | Place a bomb |
-| Left Mouse Click | Ignite a placed bomb |
-| ESC | Quit the game |
+| `↑` | Move up |
+| `↓` | Move down |
+| `←` | Move left |
+| `→` | Move right |
+| `B` | Place a bomb |
+| Left mouse click on a bomb | Ignite the bomb |
+| `ESC` | Quit the game |
 
-**Note:** The game window must have keyboard focus to receive keyboard input. If the arrow keys do not respond, click inside the game window once.
+At startup, select a game mode in the console:
+
+- Enter `1` for Human Player Mode.
+- Enter `2` for AI Controller Mode.
 
 ---
 
@@ -213,52 +198,32 @@ Both modes use the same game environment and game rules.
 
 The player wins when the diamond reaches the exit.
 
-The game displays:
-
-```text
-Bravo ! Vous avez gagné !
-```
-
 ### Defeat
 
-The game ends when:
-
-- Bob's health reaches zero or below.
-- Bob enters water without sufficient oxygen.
+The game ends when Bob's health reaches zero or when he runs out of oxygen while moving through water.
 
 ---
 
 ## 8. Technical Implementation
 
-### Technologies
+The game is implemented in Python using Pygame.
 
-- **Programming Language:** Python
-- **Game Framework:** Pygame
-- **Graphics:** Pygame image loading and rendering
-- **Game Map:** Text-based grid configuration
-- **Game Timing:** Pygame Clock and game tick management
-
-### Main Program Functions
-
-The following functions are implemented in `Mineur_v4.py`.
+The main program is organized around several functions:
 
 | Function | Responsibility |
 |---|---|
-| `chargement_jeu()` | Loads the map and initializes game objects. |
-| `visualise_state()` | Displays health, bombs, and oxygen. |
-| `visualise_jeu()` | Renders the map, player, diamond, monsters, and objects. |
-| `flashing_alpha()` | Creates the bomb flashing effect. |
-| `position()` | Converts mouse pixel coordinates into grid coordinates. |
-| `checkBomb()` | Updates bomb states and handles explosions. |
-| `bresenham_line()` | Calculates grid cells along a straight line. |
+| `chargement_jeu()` | Loads and initializes the map and game objects. |
+| `visualise_state()` | Displays the player's health and resources. |
+| `visualise_jeu()` | Renders the game map, characters, and objects. |
+| `position()` | Converts mouse coordinates into grid coordinates. |
+| `checkBomb()` | Manages bomb countdowns and explosions. |
+| `bresenham_line()` | Calculates a grid-based line between two positions. |
 | `line_of_sight()` | Checks visibility between two positions. |
 | `accessible()` | Checks whether a grid cell is accessible. |
-| `distance()` | Calculates Manhattan distance between two positions. |
-| `dans_grille()` | Checks whether a position is inside the map. |
-| `monster_detect()` | Handles monster detection and behavior changes. |
-| `monster_blockage()` | Checks whether a monster occupies a given cell. |
+| `distance()` | Calculates Manhattan distance. |
+| `monster_detect()` | Handles monster detection and behaviour states. |
 | `monster_routine()` | Generates monster patrol routes. |
-| `move_monster()` | Updates monster movement and timing. |
+| `move_monster()` | Updates monster movement and attacks. |
 
 ---
 
@@ -268,9 +233,8 @@ The following functions are implemented in `Mineur_v4.py`.
 
 - Python 3
 - Pygame
-- Project resource files and map configuration
 
-### Install Pygame
+Install Pygame:
 
 ```bash
 pip install pygame
@@ -278,25 +242,25 @@ pip install pygame
 
 ### Run the Game
 
-Open a terminal in the project directory and execute:
+Clone the repository:
+
+```bash
+git clone https://github.com/adawangfr-pixel/python-BobLeMineur.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd python-BobLeMineur
+```
+
+Run the main program:
 
 ```bash
 python Mineur_v4.py
 ```
 
-Select a game mode when prompted:
-
-```text
-========== BOB LE MINEUR ==========
-1. Human Player
-2. AI Controller
-
-Choose game mode (1/2):
-```
-
-Enter `1` for Human Player Mode or `2` for AI Controller Mode.
-
-**Note:** The main program imports `DemoController` from `demo_controller.py`. This companion file must be present even when selecting Human Player Mode.
+At startup, select the desired game mode in the console.
 
 ---
 
@@ -311,30 +275,29 @@ python-BobLeMineur/
 │
 ├── ico/
 │   ├── background.png
-│   ├── mineur.png
-│   ├── diamant.png
-│   ├── cave-exit.png
-│   ├── bomb.png
-│   ├── bomb-explode.png
-│   ├── bang-64.png
-│   ├── oxygen.png
-│   ├── bubbles.png
-│   ├── monster_standby.png
-│   ├── monster_attack.png
-│   └── monster_dead.png
+│   ├── ...
 │
-├── docs/
-│   ├── images/
-│   └── videos/
-│
-└── README.md
+└── docs/
+    ├── images/
+    │   └── ...
+    │
+    └── videos/
+        ├── game-overview.mp4
+        ├── player-status-and-resources.mp4
+        ├── movement-and-digging.mp4
+        ├── diamond-movement.mp4
+        ├── bomb-system.mp4
+        ├── monster-behaviour.mp4
+        └── water-and-oxygen.mp4
 ```
 
-### Map Configuration
+---
+
+## 11. Map Configuration
 
 The map is loaded from `grille.txt`.
 
-The first two lines define the number of rows and columns. The remaining lines contain semicolon-separated cell values.
+The file defines the number of rows and columns, followed by the grid content.
 
 | Symbol | Meaning |
 |---|---|
@@ -342,7 +305,7 @@ The first two lines define the number of rows and columns. The remaining lines c
 | `1` | Rock |
 | `2` | Soil |
 | `3` | Water |
-| `B` | Bob's starting position |
+| `B` | Bob's initial position |
 | `D` | Diamond |
 | `E` | Exit |
 | `P` | Bomb pickup |
@@ -351,25 +314,14 @@ The first two lines define the number of rows and columns. The remaining lines c
 
 ---
 
-## 11. Gameplay Demonstration
-
-The following section can be completed with screenshots and video recordings of the actual game.
-
-| Feature | Screenshot | Video |
-|---|---|---|
-| Game Interface | `game-interface.png` | `game-overview.mp4` |
-| Player Movement | `movement-digging.png` | `movement.mp4` |
-| Diamond Movement | `diamond-movement.png` | `diamond.mp4` |
-| Bomb System | `bomb-explosion.png` | `bomb.mp4` |
-| Monster Behavior | `monster-encounter.png` | `monster.mp4` |
-| Water and Oxygen | `water-oxygen.png` | `water-oxygen.mp4` |
-| Human Mode | `human-mode.png` | `human-mode.mp4` |
-| AI Mode | `ai-mode.png` | `ai-mode.mp4` |
-
----
-
 ## 12. Project Information
 
-**Project:** Bob Le Mineur  
-**Framework:** Python / Pygame  
-**Author:** Ada Wang
+**Project:** Bob le Mineur  
+**Language:** Python  
+**Game Library:** Pygame  
+**Main File:** `Mineur_v4.py`
+
+Developed as a Python game development project.
+
+**Repository:**  
+https://github.com/adawangfr-pixel/python-BobLeMineur
