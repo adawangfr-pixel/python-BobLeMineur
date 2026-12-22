@@ -29,9 +29,11 @@ The player controls Bob and must navigate through different types of terrain, in
 | Bombs | Explosive objects used to clear surrounding obstacles and damage monsters. |
 | Oxygen | A resource consumed when Bob moves through water. |
 
-### Gameplay Demonstration
+### Gameplay Preview
 
-[Watch Game Overview](docs/videos/Game%20Overview.mp4)
+![Game Interface](docs/captures/game-interface.png)
+
+[Watch Game Overview](https://github.com/adawangfr-pixel/python-BobLeMineur/blob/main/docs/videos/Game%20Overview.mp4)
 
 ---
 
@@ -69,9 +71,13 @@ Resources can change during gameplay:
 - Bob can collect oxygen supplies.
 - Moving through water consumes oxygen.
 
+### Gameplay Screenshot
+
+![Player Status](docs/captures/game-interface.png)
+
 ### Gameplay Demonstration
 
-[Watch Player Status and Resources](docs/videos/Player%20Status%20and%20Resources.mp4)
+[Watch Player Status and Resources](https://github.com/adawangfr-pixel/python-BobLeMineur/blob/main/docs/videos/Player%20Status%20and%20Resources.mp4)
 
 ---
 
@@ -89,9 +95,13 @@ Bob moves one cell at a time using the arrow keys.
 
 When Bob moves through soil, the corresponding cell becomes a tunnel.
 
+### Gameplay Screenshot
+
+![Game Interface](docs/captures/game-interface.png)
+
 ### Gameplay Demonstration
 
-[Watch Movement and Digging](docs/videos/Movement%20and%20Digging.mp4)
+[Watch Movement and Digging](https://github.com/adawangfr-pixel/python-BobLeMineur/blob/main/docs/videos/Movement%20and%20Digging.mp4)
 
 ### 4.2 Diamond Movement
 
@@ -103,9 +113,13 @@ The diamond cannot be pushed into cells occupied by obstacles such as rock, soil
 
 The player must find a suitable path to move the diamond towards the exit.
 
+### Gameplay Screenshot
+
+![Diamond Movement](docs/captures/diamond-movement.png)
+
 ### Gameplay Demonstration
 
-[Watch Diamond Movement](docs/videos/Diamond%20Movement.mp4)
+[Watch Diamond Movement](https://github.com/adawangfr-pixel/python-BobLeMineur/blob/main/docs/videos/Diamond%20Movement.mp4)
 
 ### 4.3 Bomb System
 
@@ -120,9 +134,13 @@ Bob can place bombs on the current cell.
 
 Each bomb explosion causes 40 points of damage.
 
+### Gameplay Screenshot
+
+![Bomb System](docs/captures/bomb-system.png)
+
 ### Gameplay Demonstration
 
-[Watch Bomb System](docs/videos/Bomb%20System.mp4)
+[Watch Bomb System](https://github.com/adawangfr-pixel/python-BobLeMineur/blob/main/docs/videos/Bomb%20System.mp4)
 
 ### 4.4 Monster Behaviour
 
@@ -138,9 +156,13 @@ Their behaviour includes:
 
 A monster attack causes 20 points of damage to Bob.
 
+### Gameplay Screenshot
+
+![Monster Behaviour](docs/captures/monster-behaviour.png)
+
 ### Gameplay Demonstration
 
-[Watch Monster Behaviour](docs/videos/Monster%20Behaviour.mp4)
+[Watch Monster Behaviour](https://github.com/adawangfr-pixel/python-BobLeMineur/blob/main/docs/videos/Monster%20Behaviour.mp4)
 
 ### 4.5 Water and Oxygen
 
@@ -152,9 +174,13 @@ Oxygen pickups can be collected to restore the available oxygen supply.
 
 If Bob runs out of oxygen while moving through water, the game ends.
 
+### Gameplay Screenshot
+
+![Water and Oxygen](docs/captures/water-oxygen.png)
+
 ### Gameplay Demonstration
 
-[Watch Water and Oxygen](docs/videos/Water%20and%20Oxygen.mp4)
+[Watch Water and Oxygen](https://github.com/adawangfr-pixel/python-BobLeMineur/blob/main/docs/videos/Water%20and%20Oxygen.mp4)
 
 ---
 
@@ -279,8 +305,12 @@ python-BobLeMineur/
 │   └── ...
 │
 └── docs/
-    ├── images/
-    │   └── ...
+    ├── captures/
+    │   ├── game-interface.png
+    │   ├── diamond-movement.png
+    │   ├── bomb-system.png
+    │   ├── monster-behaviour.png
+    │   └── water-oxygen.png
     │
     └── videos/
         ├── Game Overview.mp4
