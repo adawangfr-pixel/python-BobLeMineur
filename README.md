@@ -31,8 +31,6 @@ The player controls Bob and must navigate through different types of terrain, in
 
 ### Gameplay Preview
 
-![Game Interface](docs/captures/game-interface.png)
-
 [Watch Game Overview](https://github.com/adawangfr-pixel/python-BobLeMineur/blob/main/docs/videos/Game%20Overview.mp4)
 
 ---
@@ -70,10 +68,6 @@ Resources can change during gameplay:
 - Bob can collect additional bombs.
 - Bob can collect oxygen supplies.
 - Moving through water consumes oxygen.
-
-### Gameplay Screenshot
-
-![Player Status](docs/captures/game-interface.png)
 
 ### Gameplay Demonstration
 
