@@ -1,13 +1,14 @@
 
 # Bob le Mineur
 
-A grid-based adventure game developed with Python and Pygame.
+A grid-based adventure game developed with **Python** and **Pygame**.
 
 In **Bob le Mineur**, the player explores underground maps, collects resources, moves a diamond to the exit, avoids monsters, and uses bombs to overcome obstacles.
 
 The game provides two ways to play:
+
 - **Human Player Mode** — control Bob manually using the keyboard and mouse.
-- **AI Controller Mode** — let the game run with the AI controller.
+- **AI Controller Mode** — play the game using the AI controller.
 
 ---
 
@@ -275,7 +276,7 @@ python-BobLeMineur/
 │
 ├── ico/
 │   ├── background.png
-│   ├── ...
+│   └── ...
 │
 └── docs/
     ├── images/
@@ -323,5 +324,6 @@ The file defines the number of rows and columns, followed by the grid content.
 
 Developed as a Python game development project.
 
-**Repository:**  
+**GitHub Repository:**
+
 https://github.com/adawangfr-pixel/python-BobLeMineur
