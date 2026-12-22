@@ -31,7 +31,7 @@ The player controls Bob and must navigate through different types of terrain, in
 
 ### Gameplay Demonstration
 
-[Watch Game Overview](docs/videos/game-overview.mp4)
+[Watch Game Overview](docs/videos/Game%20Overview.mp4)
 
 ---
 
@@ -71,7 +71,7 @@ Resources can change during gameplay:
 
 ### Gameplay Demonstration
 
-[Watch Player Status and Resources](docs/videos/player-status-and-resources.mp4)
+[Watch Player Status and Resources](docs/videos/Player%20Status%20and%20Resources.mp4)
 
 ---
 
@@ -91,7 +91,7 @@ When Bob moves through soil, the corresponding cell becomes a tunnel.
 
 ### Gameplay Demonstration
 
-[Watch Movement and Digging](docs/videos/movement-and-digging.mp4)
+[Watch Movement and Digging](docs/videos/Movement%20and%20Digging.mp4)
 
 ### 4.2 Diamond Movement
 
@@ -105,7 +105,7 @@ The player must find a suitable path to move the diamond towards the exit.
 
 ### Gameplay Demonstration
 
-[Watch Diamond Movement](docs/videos/diamond-movement.mp4)
+[Watch Diamond Movement](docs/videos/Diamond%20Movement.mp4)
 
 ### 4.3 Bomb System
 
@@ -122,7 +122,7 @@ Each bomb explosion causes 40 points of damage.
 
 ### Gameplay Demonstration
 
-[Watch Bomb System](docs/videos/bomb-system.mp4)
+[Watch Bomb System](docs/videos/Bomb%20System.mp4)
 
 ### 4.4 Monster Behaviour
 
@@ -140,7 +140,7 @@ A monster attack causes 20 points of damage to Bob.
 
 ### Gameplay Demonstration
 
-[Watch Monster Behaviour](docs/videos/monster-behaviour.mp4)
+[Watch Monster Behaviour](docs/videos/Monster%20Behaviour.mp4)
 
 ### 4.5 Water and Oxygen
 
@@ -154,7 +154,7 @@ If Bob runs out of oxygen while moving through water, the game ends.
 
 ### Gameplay Demonstration
 
-[Watch Water and Oxygen](docs/videos/water-and-oxygen.mp4)
+[Watch Water and Oxygen](docs/videos/Water%20and%20Oxygen.mp4)
 
 ---
 
@@ -283,13 +283,13 @@ python-BobLeMineur/
     │   └── ...
     │
     └── videos/
-        ├── game-overview.mp4
-        ├── player-status-and-resources.mp4
-        ├── movement-and-digging.mp4
-        ├── diamond-movement.mp4
-        ├── bomb-system.mp4
-        ├── monster-behaviour.mp4
-        └── water-and-oxygen.mp4
+        ├── Game Overview.mp4
+        ├── Player Status and Resources.mp4
+        ├── Movement and Digging.mp4
+        ├── Diamond Movement.mp4
+        ├── Bomb System.mp4
+        ├── Monster Behaviour.mp4
+        └── Water and Oxygen.mp4
 ```
 
 ---
